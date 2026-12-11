@@ -23,6 +23,20 @@ overrides:
   "ip-address": ">=10.7.4"
   "hono": ">=4.13.11"
   "@hono/node-server": ">=2.1.3"
+  # ws: memory-exhaustion DoS via unbounded automatic pong responses
+  # (GHSA-37g9-w4hg-h9qr, high). ws is only openai's optional peer, so pnpm drops
+  # it from the tree once overridden; server/ has no realtime/WebSocket usage.
+  "ws": ">=8.23.0"
+  # cross-spawn: Windows command/argument injection (GHSA-ghv9-86vm-4v8m critical,
+  # GHSA-m6qr-m48x-3xhh + GHSA-w3gc-668g-rf8f high). Pinned below 8.x on purpose:
+  # eslint, cross-env, builder-util and @modelcontextprotocol/sdk all declare ^7.0.x,
+  # and cross-spawn 8.0.0 is a major bump we do not want to force transitively.
+  "cross-spawn": ">=7.1.2 <8"
+  # node-tar: ~19 high advisories (symlink containment bypasses, PAX header
+  # injection, unbounded memory allocation). Every fix requires >=8.0.0; there is
+  # no patched 7.x for most of them. Only pulled in by dev-only electron-builder
+  # and node-gyp.
+  "tar": ">=8.0.2"
 
 # electron-builder resolves versioned production dependencies from pnpm's
 # virtual store. Hoisted layouts can select an unrelated root dev dependency.
