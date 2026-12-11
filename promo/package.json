@@ -8,7 +8,7 @@
     "render": "bash render.sh"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.543",
+    "@remotion/cli": "^4.0.549",
     "@remotion/google-fonts": "^4.0.543",
     "@remotion/transitions": "^4.0.543",
     "react": "^19.3.1",
