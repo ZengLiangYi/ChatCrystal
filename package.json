@@ -68,12 +68,12 @@
     "chatcrystal": "workspace:*"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.7",
-    "@types/node": "24.19.2",
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "24.19.4",
     "@typescript/native": "npm:typescript@7.0.2",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",
-    "electron": "45.3.1",
+    "electron": "45.6.1",
     "electron-builder": "26.18.0",
     "tsx": "^4.23.15",
     "wait-on": "^9.5.1"
