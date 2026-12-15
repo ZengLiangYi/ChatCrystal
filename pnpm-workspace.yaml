@@ -37,6 +37,12 @@ overrides:
   # no patched 7.x for most of them. Only pulled in by dev-only electron-builder
   # and node-gyp.
   "tar": ">=8.0.2"
+  # css-what: ReDoS / parsing issues (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942,
+  # GHSA-9j36-46c5-8qff, medium). Only 8.1.0 is patched, but css-select@5.2.2 and
+  # cheerio-select@2.1.0 both declare ^6.1.0, so Dependabot cannot fix this on its
+  # own. css-what 8.x is ESM-only while css-select's CJS entry require()s it;
+  # Node 24 can require ESM, but this needs real verification before trusting it.
+  "css-what": ">=8.1.0"
 
 # electron-builder resolves versioned production dependencies from pnpm's
 # virtual store. Hoisted layouts can select an unrelated root dev dependency.
