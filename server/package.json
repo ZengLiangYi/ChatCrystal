@@ -56,19 +56,19 @@
     "eval:experience": "tsx scripts/evaluate-experience-gate.ts"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "4.0.119",
-    "@ai-sdk/azure": "4.0.141",
-    "@ai-sdk/google": "4.0.138",
-    "@ai-sdk/openai": "4.0.133",
+    "@ai-sdk/anthropic": "4.0.125",
+    "@ai-sdk/azure": "4.0.148",
+    "@ai-sdk/google": "4.0.145",
+    "@ai-sdk/openai": "4.0.140",
     "@fastify/cors": "^11.4.3",
     "@fastify/rate-limit": "^11.3.0",
     "@fastify/static": "^10.1.10",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "ai": "7.1.4",
     "chokidar": "^6.0.1",
     "commander": "^15.1.0",
     "dotenv": "^18.0.10",
-    "fastify": "5.12.8",
+    "fastify": "5.12.10",
     "ink": "^8.0.0",
     "p-queue": "^10.0.0",
     "react": "^19.3.1",
@@ -79,9 +79,9 @@
   "devDependencies": {
     "@chatcrystal/shared": "workspace:*",
     "@types/node": "24.19.5",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/sql.js": "^1.16.1",
     "@typescript/native": "npm:typescript@7.0.2",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   }
 }
