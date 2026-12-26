@@ -22,7 +22,7 @@ ChatCrystal collects conversations from 32 AI coding agent harnesses (Claude Cod
 npm install -g chatcrystal
 ```
 
-Requires Node.js >= 20 and an LLM service ([Ollama](https://ollama.ai/), OpenAI, [OrcaRouter](https://www.orcarouter.ai/ref/ref_67516d927343232775e2), Anthropic, Google AI, or any OpenAI-compatible API).
+Requires Node.js >= 24 and an LLM service ([Ollama](https://ollama.ai/), OpenAI, [OrcaRouter](https://www.orcarouter.ai/ref/ref_67516d927343232775e2), Anthropic, Google AI, or any OpenAI-compatible API).
 
 ## Quick Start
 
@@ -156,6 +156,8 @@ Automatically detects and imports from:
 | Cursor | Platform-specific `state.vscdb` |
 | Trae | Platform-specific `state.vscdb` |
 | GitHub Copilot | VS Code `chatSessions/*.jsonl` / `*.json` |
+
+…and 27 more harnesses (Claude Desktop, Gemini CLI, Qwen Code, OpenCode, Cline, Roo Code, Kilo Code, Continue, and others) — see the [main README](https://github.com/ZengLiangYi/ChatCrystal#readme) for the full list and paths.
 
 ## Web UI & Desktop App
 
