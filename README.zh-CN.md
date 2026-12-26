@@ -32,6 +32,8 @@
 
 <br>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zengliangyi-chatcrystal-6e97e98e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zengliangyi-chatcrystal-6e97e98e)
+
 ChatCrystal 是一个本地优先的 AI PKM / 个人知识管理工具，面向每天使用 AI 编程 Agent 解决问题的开发者：Claude Code、Claude Desktop、Codex CLI、Cursor、Trae、GitHub Copilot Chat 与 CLI、Gemini CLI、Qwen Code、OpenCode、Cline、Roo Code、Kilo Code、Continue、DeepSeek Harness、WorkBuddy、CodeBuddy、Antigravity、Droid、Goose、Pi、omp、Raft、Cindy、Qoder/Qoder CN、ZCode、Hermes、Alma、Grok Build、Kimi Code、MiniMax Code —— 共 32 个 Agent Harness。
 
 它会把散落在 AI 编程工具里的对话沉淀为结构化笔记、语义搜索、标签知识图谱、Markdown 备份和可供 Agent 复用的 MCP 记忆。如果它也解决了你的工作流痛点，Star 可以帮助更多开发者发现这种私有、本地优先的 AI 工作记忆方式。
