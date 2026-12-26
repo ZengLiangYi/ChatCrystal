@@ -9,14 +9,14 @@
   },
   "dependencies": {
     "@remotion/cli": "^4.0.551",
-    "@remotion/google-fonts": "^4.0.549",
-    "@remotion/transitions": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.551",
+    "@remotion/transitions": "^4.0.551",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "^4.0.543"
   },
   "devDependencies": {
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "typescript": "^5.9.0"
   }
 }
