@@ -1,0 +1,13 @@
+diff --git a/dist/index.js b/dist/index.js
+index fafe70743e9ef5eead72dacf397ba8fe7cf55f7e..ae0a241a8951d525ccf66256d64955a14a5b949d 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -127,3 +127,8 @@ export function is(element, query, options) {
+  */
+ export default selectAll;
+ //# sourceMappingURL=index.js.map
++/** Compatibility shim for cheerio-select@2.1.0: css-select 7 dropped these root exports. */
++export function _compileToken(selector, options, context) {
++    return _compileUnsafe(selector, options, context);
++}
++export { filters, pseudos, aliases } from "./pseudo-selectors/index.js";

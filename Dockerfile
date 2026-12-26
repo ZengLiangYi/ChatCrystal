@@ -3,6 +3,7 @@ FROM node:24.22-alpine AS build
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY patches ./patches
 COPY server/package.json server/package.json
 COPY client/package.json client/package.json
 COPY shared/package.json shared/package.json
@@ -25,6 +26,7 @@ ENV DATA_DIR=/data
 ENV CHATCRYSTAL_CLOUD_MODE=true
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches ./patches
 COPY server/package.json server/package.json
 COPY shared/package.json shared/package.json
 
