@@ -1,4 +1,6 @@
 ---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import '../styles/global.css';
 
 interface Props {
@@ -14,6 +16,80 @@ const ogImage = new URL('/ChatCrystal/og-image.png', Astro.site);
 const altLang = lang === 'en' ? 'zh' : 'en';
 const altPath = lang === 'en' ? '/ChatCrystal/zh/' : '/ChatCrystal/';
 const altURL = new URL(altPath, Astro.site);
+
+let softwareVersion = '0.7.1';
+try {
+  const pkg = JSON.parse(readFileSync(resolve(process.cwd(), '../package.json'), 'utf8'));
+  if (typeof pkg.version === 'string' && pkg.version.trim()) {
+    softwareVersion = pkg.version.trim();
+  }
+} catch {
+  // Keep fallback version when ../package.json is unavailable.
+}
+
+const authorName = lang === 'zh' ? '曾亮懿' : 'Leon Zeng';
+const authorAboutUrl =
+  lang === 'zh' ? 'https://zengliangyi.com/about/' : 'https://zengliangyi.com/en/about/';
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': 'https://zengliangyi.com/projects/chatcrystal/#software',
+  name: 'ChatCrystal',
+  description,
+  url: canonicalURL.toString(),
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalURL.toString(),
+  },
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  softwareVersion,
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  codeRepository: 'https://github.com/ZengLiangYi/ChatCrystal',
+  downloadUrl: 'https://github.com/ZengLiangYi/ChatCrystal/releases',
+  image: ogImage.toString(),
+  inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  sameAs: [
+    'https://zengliangyi.com/projects/chatcrystal/',
+    'https://zengliangyi.com/en/projects/chatcrystal/',
+    'https://github.com/ZengLiangYi/ChatCrystal',
+    'https://www.npmjs.com/package/chatcrystal',
+    'https://github.com/users/ZengLiangYi/packages/container/package/chatcrystal',
+    'https://glama.ai/mcp/servers/ZengLiangYi/ChatCrystal',
+  ],
+  creator: {
+    '@id': 'https://zengliangyi.com/#person',
+  },
+  author: {
+    '@id': 'https://zengliangyi.com/#person',
+    '@type': 'Person',
+    name: '曾亮懿',
+    alternateName: ['Leon Zeng', 'Zeng Liangyi', 'ZengLiangYi', '夜雪闻竹'],
+    jobTitle: 'Full-Stack Developer',
+    url: authorAboutUrl,
+    email: 'contact@zengliangyi.com',
+    image: 'https://zengliangyi.com/branding/zeng-liangyi-avatar.png',
+    sameAs: [
+      'https://zengliangyi.com',
+      'https://github.com/ZengLiangYi',
+      'https://x.com/LeonZeng_',
+      'https://bsky.app/profile/yizel9.bsky.social',
+      'https://www.reddit.com/user/ExternalActive4238/',
+      'https://juejin.cn/user/1669474445171547',
+      'https://blog.csdn.net/2201_75708499',
+      'https://www.linkedin.com/in/zeng-liangyi/',
+      'https://gravatar.com/radangelb905e883e0',
+      'https://dev.to/zly',
+      'https://zengliangyi.hashnode.dev',
+    ],
+  },
+};
 ---
 
 <!doctype html>
@@ -27,7 +103,10 @@ const altURL = new URL(altPath, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="author" content={authorName} />
+    <link rel="author" href={authorAboutUrl} />
     <link rel="canonical" href={canonicalURL} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
 
     <!-- i18n alternates -->
     <link rel="alternate" hreflang="en" href={lang === 'en' ? canonicalURL : altURL} />
